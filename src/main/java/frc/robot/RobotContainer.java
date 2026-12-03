@@ -44,9 +44,10 @@ public class RobotContainer implements Sendable {
   }
 
   private void configureBindings() {
-
+    controller.downButton().onTrue(new ClimbCommand()
+      .onlyIf(climbSubsystem::isCalibrated));
   }
-
+  
   private void setDefaultCommands() {
     Chassis.getInstance().setDefaultCommand(driveCommand);
   }
