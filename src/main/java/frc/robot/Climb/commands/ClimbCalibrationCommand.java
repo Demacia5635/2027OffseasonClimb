@@ -12,8 +12,8 @@ public class ClimbCalibrationCommand extends Command {
   /** Creates a new ClimbCalibrationCommand. */
   private final ClimbSubsystem climbSubsystem;
 
-  public ClimbCalibrationCommand() {
-    this.climbSubsystem = ClimbSubsystem.getInstance();
+  public ClimbCalibrationCommand(ClimbSubsystem climbSubsystem) {
+    this.climbSubsystem = climbSubsystem;
     addRequirements(climbSubsystem);
   }
 
@@ -36,14 +36,14 @@ public class ClimbCalibrationCommand extends Command {
       }
     }
 
-    if (!climbSubsystem.isRightCalibrated()) {
-      if (climbSubsystem.isRightClosed()) {
-        climbSubsystem.stopRight();
-        climbSubsystem.setRightCalibrated();
-      } else {
-        climbSubsystem.setRightDuty(-0.1);
-      }
-    }
+    // if (!climbSubsystem.isRightCalibrated()) {
+    //   if (climbSubsystem.isRightClosed()) {
+    //     climbSubsystem.stopRight();
+    //     climbSubsystem.setRightCalibrated();
+    //   } else {
+    //     climbSubsystem.setRightDuty(-0.1);
+    //   }
+    // }
 
   }
 
@@ -56,6 +56,7 @@ public class ClimbCalibrationCommand extends Command {
   // Returns true when the command should end.
   @Override
   public boolean isFinished() {
-    return climbSubsystem.isCalibrated();
+    // return climbSubsystem.isCalibrated();
+    return climbSubsystem.isLeftCalibrated();
   }
 }

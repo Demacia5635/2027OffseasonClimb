@@ -23,22 +23,22 @@ import frc.robot.chassis.RobotCChassisConstants;
  */
 public class RobotContainer implements Sendable {
 
-  public static CommandController controller = new CommandController(0, ControllerType.kPS5);
+  // public static CommandController controller = new CommandController(0, ControllerType.kPS5);
 
-  public static DriveCommand driveCommand;
+  // public static DriveCommand driveCommand;
 
   /**
    * The container for the robot. Contains subsystems, OI devices, and commands.
    */
   public RobotContainer() {
     SmartDashboard.putData("RC", this);
-    Chassis.initialize(RobotCChassisConstants.CHASSIS_CONFIG);
-    driveCommand = new DriveCommand(Chassis.getInstance(), controller);
+    // Chassis.initialize(RobotCChassisConstants.CHASSIS_CONFIG);
+    // driveCommand = new DriveCommand(Chassis.getInstance(), controller);
 
-    RobotPose.initialize(
-      RobotCChassisConstants.STATE_STD, 
-      RobotCChassisConstants.VisionConstants.visionConfig);
-
+    // RobotPose.initialize(
+    //   RobotCChassisConstants.STATE_STD, 
+    //   RobotCChassisConstants.VisionConstants.visionConfig);
+    ClimbSubsystem.getInstance();
     configureBindings();
     setDefaultCommands();
     setController();
@@ -50,7 +50,7 @@ public class RobotContainer implements Sendable {
   }
   
   private void setDefaultCommands() {
-    Chassis.getInstance().setDefaultCommand(driveCommand);
+    // Chassis.getInstance().setDefaultCommand(driveCommand);
   }
 
   private void setController() {

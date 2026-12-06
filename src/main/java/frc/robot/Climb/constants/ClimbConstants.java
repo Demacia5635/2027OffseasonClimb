@@ -7,7 +7,7 @@ import frc.demacia.utils.sensors.LimitSwitchConfig;
 public class ClimbConstants {
     public static final Canbus CANBUS = Canbus.Rio;
     public static final double GEAR_RATIO = 20;
-    public static final double DIAMATER = 0.03;
+    public static final double DIAMATER = 0.032;
     public static final double Kp = 0.0;
     public static final double Ki = 0.0;
     public static final double Kd = 0.0;
@@ -17,17 +17,21 @@ public class ClimbConstants {
     public static final double Kg = 0.0;
     public static final double Kcos = 0.0;
     public static final double Kv2 = 0.0;
-    public static final double MAX_VELOCITY = 0;
-    public static final double MAX_ACCELERATION = 0;
-    public static final double MAX_JERK = 0;
+    public static final double MAX_CURRENT = 10;
 
-    public static final int LEFT_LIMIT_SWITCH_CHANNEL = 0;
-    public static final String LEFT_LIMIT_SWITCH_NAME = "Left Limit Switch";
+    public static final int BOTTOM_LEFT_LIMIT_SWITCH_CHANNEL = 4;
+    public static final String BOTTOM_LEFT_LIMIT_SWITCH_NAME = "Bottom Left Limit Switch";
 
-    public static final int RIGHT_LIMIT_SWITCH_CHANNEL = 1;
-    public static final String RIGHT_LIMIT_SWITCH_NAME = "Right Limit Switch";
+    public static final int TOP_LEFT_LIMIT_SWITCH_CHANNEL = 5;
+    public static final String TOP_LEFT_LIMIT_SWITCH_NAME = "Top Left Limit Switch";
 
-    public static final int LEFT_MOTOR_ID = 0;
+    public static final int TOP_RIGHT_LIMIT_SWITCH_CHANNEL = 1;
+    public static final String TOP_RIGHT_LIMIT_SWITCH_NAME = "Top Right Limit Switch";
+
+    public static final int BOTTOM_RIGHT_LIMIT_SWITCH_CHANNEL = 1;
+    public static final String BOTTOM_RIGHT_LIMIT_SWITCH_NAME = "Bottom Right Limit Switch";
+
+    public static final int LEFT_MOTOR_ID = 60;
     public static final String LEFT_MOTOR_NAME = "Left Motor";
     
     public static final int RIGHT_MOTOR_ID = 0;
@@ -36,20 +40,23 @@ public class ClimbConstants {
     public static final TalonFXConfig LEFT_MOTOR_CONFIG = new TalonFXConfig(LEFT_MOTOR_NAME, LEFT_MOTOR_ID, CANBUS)
     .withPID(Kp, Ki, Kd, Ks, Kv, Ka, Kg, Kcos, Kv2)
     .withMeterMotor(GEAR_RATIO, DIAMATER)
-    .withMotionParam(MAX_VELOCITY, MAX_ACCELERATION, MAX_JERK);
+    .withCurrent(10)
+    .withInvert(true);
 
     public static final TalonFXConfig RIGHT_MOTOR_CONFIG = new TalonFXConfig(RIGHT_MOTOR_NAME, RIGHT_MOTOR_ID, CANBUS)
     .withPID(Kp, Ki, Kd, Ks, Kv, Ka, Kg, Kcos, Kv2)
     .withMeterMotor(GEAR_RATIO, DIAMATER)
-    .withMotionParam(MAX_VELOCITY, MAX_ACCELERATION, MAX_JERK);
+    .withCurrent(10);
 
 
-    public static final LimitSwitchConfig LEFT_SWITCH_CONFIG = new LimitSwitchConfig(LEFT_LIMIT_SWITCH_NAME, LEFT_LIMIT_SWITCH_CHANNEL);
-    public static final LimitSwitchConfig RIGHT_SWITCH_CONFIG = new LimitSwitchConfig(RIGHT_LIMIT_SWITCH_NAME, RIGHT_LIMIT_SWITCH_CHANNEL);
+    public static final LimitSwitchConfig BOTTOM_LEFT_SWITCH_CONFIG = new LimitSwitchConfig(BOTTOM_LEFT_LIMIT_SWITCH_NAME, BOTTOM_LEFT_LIMIT_SWITCH_CHANNEL).withInvert(true);
+    public static final LimitSwitchConfig TOP_LEFT_SWITCH_CONFIG = new LimitSwitchConfig(TOP_LEFT_LIMIT_SWITCH_NAME, TOP_LEFT_LIMIT_SWITCH_CHANNEL).withInvert(true);
+    public static final LimitSwitchConfig TOP_RIGHT_SWITCH_CONFIG = new LimitSwitchConfig(TOP_RIGHT_LIMIT_SWITCH_NAME, TOP_RIGHT_LIMIT_SWITCH_CHANNEL).withInvert(true);
+    public static final LimitSwitchConfig BOTTOM_RIGHT_SWITCH_CONFIG = new LimitSwitchConfig(BOTTOM_RIGHT_LIMIT_SWITCH_NAME, BOTTOM_RIGHT_LIMIT_SWITCH_CHANNEL).withInvert(true);
+    
 
-    public static final double OPEN_POSITION = 0.0;
+    public static final double OPEN_POSITION = 0.348;
     public static final double CLOSED_POSITION = 0.0;
-    public static final double TARGET_CLIMB_HEIGHT = 0.0;
     public static final double BALANCE_FACTOR = 0.0;
     public static final double MAX_BALANCE_CORRECTION = 0.0;
     public static final double DRIVE_TIME = 0.0;

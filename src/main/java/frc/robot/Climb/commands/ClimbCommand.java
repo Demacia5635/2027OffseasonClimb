@@ -5,6 +5,7 @@
 package frc.robot.Climb.commands;
 
 import edu.wpi.first.util.sendable.SendableBuilder;
+import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.Command;
 import frc.robot.Climb.constants.ClimbConstants;
 import frc.robot.Climb.constants.ClimbConstants.ClimbState;
@@ -13,27 +14,14 @@ import frc.robot.Climb.subsystems.ClimbSubsystem;
 /* You should consider using the more terse Command factories API instead https://docs.wpilib.org/en/stable/docs/software/commandbased/organizing-command-based.html#defining-commands */
 public class ClimbCommand extends Command {
 
-  private final ClimbSubsystem climbSubsystem;;
-  // private double wantedLeftPosition = 0;
-  // private double wantedRightPosition = 0;
-  private double wantedLeftDuty = 0;
-  private double wantedRightDuty = 0;
+  private final ClimbSubsystem climbSubsystem;
 
   /** Creates a new ClimbCommand. */
-  public ClimbCommand() {
-    this.climbSubsystem = ClimbSubsystem.getInstance();
+  public ClimbCommand(ClimbSubsystem climbSubsystem) {
+    this.climbSubsystem = climbSubsystem;
     addRequirements(climbSubsystem);
 
 
-  }
-
-  @Override
-  public void initSendable(SendableBuilder builder) {
-    super.initSendable(builder);
-    builder.addDoubleProperty("Wanted Left Duty", () -> wantedLeftDuty, (x) -> wantedLeftDuty = x);
-    builder.addDoubleProperty("Wanted Right Duty", () -> wantedRightDuty, (x) -> wantedRightDuty = x);
-    // builder.addDoubleProperty("Wanted Left Position", () -> wantedLeftPosition, (x) -> wantedLeftPosition = x);
-    // builder.addDoubleProperty("Wanted Right Position", () -> wantedRightPosition, (x) -> wantedRightPosition = x);
   }
 
   // Called when the command is initially scheduled.
@@ -52,7 +40,7 @@ public class ClimbCommand extends Command {
 
       case PREPARE_TO_CLIMB:
         climbSubsystem.setLeftPosition(ClimbConstants.OPEN_POSITION);
-        climbSubsystem.setRightPosition(ClimbConstants.OPEN_POSITION);
+        // climbSubsystem.setRightPosition(ClimbConstants.OPEN_POSITION);
         break;
 
       // case CLIMBING:
@@ -62,29 +50,28 @@ public class ClimbCommand extends Command {
       //   break;
 
       case CLIMBING:
-        if(climbSubsystem.isLeftClosed() || climbSubsystem.isRightClosed()) {
-          climbSubsystem.stop();
-        } else {
-          climbSubsystem.climbAndBalance();
-        }
+        // if(climbSubsystem.isLeftClosed() || climbSubsystem.isRightClosed()) {
+        //   climbSubsystem.stop();
+        // } else {
+        //   climbSubsystem.climbAndBalance();
+        // }
         break;
 
       case GET_OFF_CLIMB:
         climbSubsystem.setLeftPosition(ClimbConstants.OPEN_POSITION);
-        climbSubsystem.setRightPosition(ClimbConstants.OPEN_POSITION);
+        // climbSubsystem.setRightPosition(ClimbConstants.OPEN_POSITION);
       break;
 
       case CLOSED:
         climbSubsystem.setLeftPosition(ClimbConstants.CLOSED_POSITION);
-        climbSubsystem.setRightPosition(ClimbConstants.CLOSED_POSITION);
+        // climbSubsystem.setRightPosition(ClimbConstants.CLOSED_POSITION);
       break;
-
       case TESTING:
-        climbSubsystem.setLeftDuty(wantedLeftDuty);
-        climbSubsystem.setRightDuty(wantedRightDuty);
+        climbSubsystem.setLeftDuty(climbSubsystem.getLeftWantedDuty());
+        // climbSubsystem.setRightDuty(climbSubsystem.getRightWantedDuty());
 
-        // climbSubsystem.setLeftPosition(wantedLeftPosition);
-        // climbSubsystem.setRightPosition(wantedRightPosition);
+        // climbSubsystem.setLeftPosition(climbSubsystem.getLeftWantedPosition());
+        // climbSubsystem.setRightPosition(climbSubsystem.getRightWantedPosition());
       break;
       
       default:
