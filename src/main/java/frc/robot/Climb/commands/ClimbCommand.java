@@ -2,20 +2,20 @@
 // Open Source Software; you can modify and/or share it under the terms of
 // the WPILib BSD license file in the root directory of this project.
 
-package frc.robot.commands;
+package frc.robot.Climb.commands;
 
 import edu.wpi.first.util.sendable.SendableBuilder;
 import edu.wpi.first.wpilibj2.command.Command;
-import frc.robot.constants.ClimbConstants;
-import frc.robot.constants.ClimbConstants.ClimbState;
-import frc.robot.subsystems.ClimbSubsystem;
+import frc.robot.Climb.constants.ClimbConstants;
+import frc.robot.Climb.constants.ClimbConstants.ClimbState;
+import frc.robot.Climb.subsystems.ClimbSubsystem;
 
 /* You should consider using the more terse Command factories API instead https://docs.wpilib.org/en/stable/docs/software/commandbased/organizing-command-based.html#defining-commands */
 public class ClimbCommand extends Command {
 
   private final ClimbSubsystem climbSubsystem;;
-  private double wantedLeftPosition = 0;
-  private double wantedRightPosition = 0;
+  // private double wantedLeftPosition = 0;
+  // private double wantedRightPosition = 0;
   private double wantedLeftDuty = 0;
   private double wantedRightDuty = 0;
 
@@ -39,7 +39,7 @@ public class ClimbCommand extends Command {
   // Called when the command is initially scheduled.
   @Override
   public void initialize() {
-    resetPulledMore();
+    climbSubsystem.resetPulledMore();
   }
 
   // Called every time the scheduler runs while the command is scheduled.

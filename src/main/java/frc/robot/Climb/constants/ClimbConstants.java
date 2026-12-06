@@ -1,4 +1,4 @@
-package frc.robot.constants;
+package frc.robot.Climb.constants;
 
 import frc.demacia.utils.motors.TalonFXConfig;
 import frc.demacia.utils.motors.BaseMotorConfig.Canbus;
@@ -58,7 +58,7 @@ public class ClimbConstants {
     public static final double BALANCE_TOLERANCE = Math.toRadians(10);
     public static final double ARM_SEPERATION = 0.612;
 
-    public enum ClimbState {
+    public static enum ClimbState {
         IDLE,
         PREPARE_TO_CLIMB,
         CLIMBING,

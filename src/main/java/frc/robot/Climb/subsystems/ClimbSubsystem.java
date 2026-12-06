@@ -2,7 +2,7 @@
 // Open Source Software; you can modify and/or share it under the terms of
 // the WPILib BSD license file in the root directory of this project.
 
-package frc.robot.subsystems;
+package frc.robot.Climb.subsystems;
 
 import edu.wpi.first.math.MathUtil;
 import edu.wpi.first.util.sendable.SendableBuilder;
@@ -14,9 +14,10 @@ import frc.demacia.utils.log.Log;
 import frc.demacia.utils.motors.TalonFXMotor;
 import frc.demacia.utils.sensors.LimitSwitch;
 import frc.demacia.utils.sensors.Pigeon;
-import frc.robot.commands.ClimbCalibrationCommand;
-import frc.robot.constants.ClimbConstants;
-import frc.robot.constants.ClimbConstants.ClimbState;
+import frc.robot.Climb.commands.ClimbCalibrationCommand;
+import frc.robot.Climb.constants.ClimbConstants;
+import frc.robot.Climb.constants.ClimbConstants.ClimbState;
+import frc.robot.Climb.commands.ClimbCommand;
 
 public class ClimbSubsystem extends SubsystemBase {
   /** Creates a new ClimbSubsystem. */
@@ -41,7 +42,7 @@ public class ClimbSubsystem extends SubsystemBase {
     gyro = Chassis.getInstance().getGyro();
     SmartDashboard.putData("Climb Subsystem", this);
     SmartDashboard.putData("Climb Calibration Command", new ClimbCalibrationCommand());
-    SmartDashboard.putData("Climb Command", new ClimbCommand().onlyIf(climbSubsystem::isCalibrated));
+    SmartDashboard.putData("Climb Command", new ClimbCommand().onlyIf(ClimbSubsystem.getInstance()::isCalibrated));
     addSendableChooser();
     Log.putData("State", ()-> getState());
   }
@@ -168,8 +169,8 @@ public class ClimbSubsystem extends SubsystemBase {
       }
     }
 
-    leftDuty = baseDuty;
-    rightDuty = baseDuty;
+    double leftDuty = baseDuty;
+    double rightDuty = baseDuty;
 
     double balanceAdjustment = MathUtil.clamp(roll * ClimbConstants.BALANCE_FACTOR, -ClimbConstants.MAX_BALANCE_CORRECTION, ClimbConstants.MAX_BALANCE_CORRECTION);
 

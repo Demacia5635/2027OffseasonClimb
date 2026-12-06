@@ -302,6 +302,10 @@ public class Chassis extends SubsystemBase {
         return res;
     }
 
+    public Pigeon getGyro() {
+        return gyro;
+    }
+
     @Override
     public void periodic() {
         if (RobotPose.getInstance() != null) {

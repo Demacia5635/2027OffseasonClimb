@@ -9,6 +9,7 @@ import edu.wpi.first.wpilibj2.command.Command;
 import frc.demacia.RobotPose.RobotPose;
 import frc.demacia.utils.chassis.Chassis;
 import frc.demacia.utils.chassis.DriveCommand;
+import frc.robot.Climb.subsystems.ClimbSubsystem;
 import frc.robot.chassis.RobotCChassisConstants;
 
 /**
@@ -44,8 +45,8 @@ public class RobotContainer implements Sendable {
   }
 
   private void configureBindings() {
-    controller.downButton().onTrue(new ClimbCommand()
-      .onlyIf(climbSubsystem::isCalibrated));
+    // controller.downButton().onTrue(new ClimbCommand()
+    //   .onlyIf(ClimbSubsystem.getInstance()::isCalibrated));
   }
   
   private void setDefaultCommands() {
