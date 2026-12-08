@@ -129,6 +129,10 @@ public class ClimbSubsystem extends SubsystemBase {
   // }
 
   public void setLeftDuty(double duty) {
+    if((duty > 0 && isLeftOpen()) || (duty < 0 && isLeftClosed())){
+      stopLeft();
+      return;
+    }
     leftMotor.setDuty(duty);
   }
 
@@ -138,6 +142,11 @@ public class ClimbSubsystem extends SubsystemBase {
 
   public void setLeftPosition(double position) {
     position = MathUtil.clamp(position, 0, ClimbConstants.OPEN_POSITION);
+    double currentPosition = getLeftPosition();
+    if((position >= currentPosition &&  isLeftOpen()) || position <= currentPosition && isLeftClosed()){
+      stopLeft();
+      return;
+    }
     leftMotor.setPositionVoltage(position);
   }
 

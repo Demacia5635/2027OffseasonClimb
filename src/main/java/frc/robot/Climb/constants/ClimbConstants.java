@@ -18,6 +18,9 @@ public class ClimbConstants {
     public static final double Kcos = 0.0;
     public static final double Kv2 = 0.0;
     public static final double MAX_CURRENT = 10;
+    public static final double STALL_CURRENT = 8;
+    public static final double STALL_CONFIRM_TIME = 0.3;
+    public static final double STALL_VELOCITY = 0.05;
 
     public static final int BOTTOM_LEFT_LIMIT_SWITCH_CHANNEL = 4;
     public static final String BOTTOM_LEFT_LIMIT_SWITCH_NAME = "Bottom Left Limit Switch";
@@ -40,7 +43,8 @@ public class ClimbConstants {
     public static final TalonFXConfig LEFT_MOTOR_CONFIG = new TalonFXConfig(LEFT_MOTOR_NAME, LEFT_MOTOR_ID, CANBUS)
     .withPID(Kp, Ki, Kd, Ks, Kv, Ka, Kg, Kcos, Kv2)
     .withMeterMotor(GEAR_RATIO, DIAMATER)
-    .withCurrent(10)
+    .withCurrent(MAX_CURRENT)
+    .withDetectStall(STALL_CURRENT, STALL_VELOCITY, STALL_CONFIRM_TIME)
     .withInvert(true);
 
     public static final TalonFXConfig RIGHT_MOTOR_CONFIG = new TalonFXConfig(RIGHT_MOTOR_NAME, RIGHT_MOTOR_ID, CANBUS)
