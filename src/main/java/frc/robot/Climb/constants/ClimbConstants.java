@@ -59,7 +59,7 @@ public class ClimbConstants {
     public static final LimitSwitchConfig BOTTOM_RIGHT_SWITCH_CONFIG = new LimitSwitchConfig(BOTTOM_RIGHT_LIMIT_SWITCH_NAME, BOTTOM_RIGHT_LIMIT_SWITCH_CHANNEL).withInvert(true);
     
 
-    public static final double OPEN_POSITION = 0.348;
+    public static final double OPEN_POSITION = 0.36;
     public static final double CLOSED_POSITION = 0.0;
     public static final double BALANCE_FACTOR = 0.0;
     public static final double MAX_BALANCE_CORRECTION = 0.0;

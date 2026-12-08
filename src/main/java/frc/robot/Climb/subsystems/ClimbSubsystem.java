@@ -129,7 +129,7 @@ public class ClimbSubsystem extends SubsystemBase {
   // }
 
   public void setLeftDuty(double duty) {
-    if((duty > 0 && isLeftOpen()) || (duty < 0 && isLeftClosed())){
+    if((duty > 0 && (isLeftOpen() || getLeftPosition() > ClimbConstants.OPEN_POSITION)) || (duty < 0 && (isLeftClosed() || getLeftPosition() < ClimbConstants.CLOSED_POSITION))){
       stopLeft();
       return;
     }
