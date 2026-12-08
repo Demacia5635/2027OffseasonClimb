@@ -8,13 +8,13 @@ public class ClimbConstants {
     public static final Canbus CANBUS = Canbus.Rio;
     public static final double GEAR_RATIO = 20;
     public static final double DIAMATER = 0.032;
-    public static final double Kp = 0.0;
+    public static final double Kp = 26.0;
     public static final double Ki = 0.0;
     public static final double Kd = 0.0;
-    public static final double Ks = 0.0;
-    public static final double Kv = 0.0;
-    public static final double Ka = 0.0;
-    public static final double Kg = 0.0;
+    public static final double Ks = 0.10692;
+    public static final double Kv = 23.55420;
+    public static final double Ka = 0.06242;
+    public static final double Kg = 0.00028;
     public static final double Kcos = 0.0;
     public static final double Kv2 = 0.0;
     public static final double MAX_CURRENT = 10;
@@ -75,7 +75,8 @@ public class ClimbConstants {
         CLIMBING,
         GET_OFF_CLIMB,
         CLOSED,
-        TESTING
+        POSITION_TESTING,
+        DUTY_TESTING
     }
 
 }

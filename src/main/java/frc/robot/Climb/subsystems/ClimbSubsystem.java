@@ -32,12 +32,12 @@ public class ClimbSubsystem extends SubsystemBase {
   private boolean rightCalibrated;
   private boolean leftPulledMore;
   private boolean rightPulledMore;
-  // private double wantedLeftPosition = 0;
-  // private double wantedRightPosition = 0;
+  private double wantedLeftPosition = 0;
+  private double wantedRightPosition = 0;
   private double wantedLeftDuty = 0;
   private double wantedRightDuty = 0;
   private ClimbState state = ClimbState.IDLE;
-    private final SendableChooser<ClimbState> stateChooser = new SendableChooser<>();
+  private final SendableChooser<ClimbState> stateChooser = new SendableChooser<>();
   public static ClimbSubsystem instance;
 
   public ClimbSubsystem() {
@@ -129,7 +129,8 @@ public class ClimbSubsystem extends SubsystemBase {
   // }
 
   public void setLeftDuty(double duty) {
-    if((duty > 0 && (isLeftOpen() || getLeftPosition() > ClimbConstants.OPEN_POSITION)) || (duty < 0 && (isLeftClosed() || getLeftPosition() < ClimbConstants.CLOSED_POSITION))){
+    if((duty > 0 && (isLeftOpen() || isLeftCalibrated() ? getLeftPosition() > ClimbConstants.OPEN_POSITION : false)) || 
+        (duty < 0 && (isLeftClosed() || isLeftCalibrated() ?  getLeftPosition() < ClimbConstants.CLOSED_POSITION : false))){
       stopLeft();
       return;
     }
@@ -142,11 +143,12 @@ public class ClimbSubsystem extends SubsystemBase {
 
   public void setLeftPosition(double position) {
     position = MathUtil.clamp(position, 0, ClimbConstants.OPEN_POSITION);
-    double currentPosition = getLeftPosition();
-    if((position >= currentPosition &&  isLeftOpen()) || position <= currentPosition && isLeftClosed()){
-      stopLeft();
-      return;
-    }
+    // double currentPosition = getLeftPosition();
+    // if((position >= currentPosition && isLeftOpen()) || position <= currentPosition && isLeftClosed()){
+    //   stopLeft();
+    //   return;
+    // }
+    Log.log("Should be moving to " + position);
     leftMotor.setPositionVoltage(position);
   }
 
@@ -228,7 +230,7 @@ public class ClimbSubsystem extends SubsystemBase {
     builder.addBooleanProperty("Reset Calibration", null, (x) -> resetCalibration());
     builder.addDoubleProperty("Wanted Left Duty", () -> wantedLeftDuty, (x) -> wantedLeftDuty = x);
     // builder.addDoubleProperty("Wanted Right Duty", () -> wantedRightDuty, (x) -> wantedRightDuty = x);
-    // builder.addDoubleProperty("Wanted Left Position", () -> wantedLeftPosition, (x) -> wantedLeftPosition = x);
+    builder.addDoubleProperty("Wanted Left Position", () -> wantedLeftPosition, (x) -> wantedLeftPosition = x);
     // builder.addDoubleProperty("Wanted Right Position", () -> wantedRightPosition, (x) -> wantedRightPosition = x);
   }
 
@@ -241,11 +243,11 @@ public class ClimbSubsystem extends SubsystemBase {
   }
 
   public double getLeftWantedPosition() {
-    return wantedLeftDuty;
+    return wantedLeftPosition;
   }
 
   public double getRightWantedPosition() {
-    return wantedRightDuty;
+    return wantedRightPosition;
   }
 
   public void setState(ClimbState newState){

@@ -66,13 +66,14 @@ public class ClimbCommand extends Command {
         climbSubsystem.setLeftPosition(ClimbConstants.CLOSED_POSITION);
         // climbSubsystem.setRightPosition(ClimbConstants.CLOSED_POSITION);
       break;
-      case TESTING:
-        climbSubsystem.setLeftDuty(climbSubsystem.getLeftWantedDuty());
-        // climbSubsystem.setRightDuty(climbSubsystem.getRightWantedDuty());
-
-        // climbSubsystem.setLeftPosition(climbSubsystem.getLeftWantedPosition());
+      case POSITION_TESTING:
+        climbSubsystem.setLeftPosition(climbSubsystem.getLeftWantedPosition());
         // climbSubsystem.setRightPosition(climbSubsystem.getRightWantedPosition());
       break;
+
+      case DUTY_TESTING:
+        climbSubsystem.setLeftDuty(climbSubsystem.getLeftWantedDuty());
+        // climbSubsystem.setRightDuty(climbSubsystem.getRightWantedDuty());
       
       default:
         climbSubsystem.setState(ClimbState.IDLE);
