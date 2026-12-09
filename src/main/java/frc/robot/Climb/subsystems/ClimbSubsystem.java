@@ -129,8 +129,10 @@ public class ClimbSubsystem extends SubsystemBase {
   // }
 
   public void setLeftDuty(double duty) {
-    if((duty > 0 && (isLeftOpen() || isLeftCalibrated() ? getLeftPosition() > ClimbConstants.OPEN_POSITION : false)) || 
-        (duty < 0 && (isLeftClosed() || isLeftCalibrated() ?  getLeftPosition() < ClimbConstants.CLOSED_POSITION : false))){
+    double position = getLeftPosition();
+    boolean pastTop = isLeftCalibrated() && position >= ClimbConstants.OPEN_POSITION;
+    boolean pastBottom = isLeftCalibrated() && position <= ClimbConstants.CLOSED_POSITION;
+    if((duty > 0 && (pastTop || isLeftOpen())) || (duty < 0 && (pastBottom || isLeftClosed()))) {
       stopLeft();
       return;
     }
