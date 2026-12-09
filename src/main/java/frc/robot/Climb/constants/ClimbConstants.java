@@ -8,7 +8,7 @@ public class ClimbConstants {
     public static final Canbus CANBUS = Canbus.Rio;
     public static final double GEAR_RATIO = 20;
     public static final double DIAMATER = 0.032;
-    public static final double Kp = 26.0;
+    public static final double Kp = 40.0;
     public static final double Ki = 0.0;
     public static final double Kd = 0.0;
     public static final double Ks = 0.10692;
@@ -68,6 +68,7 @@ public class ClimbConstants {
     public static final double POSITION_TOLERANCE = 0.0;
     public static final double BALANCE_TOLERANCE = Math.toRadians(10);
     public static final double ARM_SEPERATION = 0.612;
+    public static final double TIME_TO_OPEN = 1.2;
 
     public static enum ClimbState {
         IDLE,
@@ -76,7 +77,9 @@ public class ClimbConstants {
         GET_OFF_CLIMB,
         CLOSED,
         POSITION_TESTING,
-        DUTY_TESTING
+        DUTY_TESTING,
+        OPENING_TEST,
+        CLOSING_TEST
     }
 
 }

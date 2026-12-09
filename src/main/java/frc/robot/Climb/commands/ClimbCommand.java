@@ -74,7 +74,15 @@ public class ClimbCommand extends Command {
       case DUTY_TESTING:
         climbSubsystem.setLeftDuty(climbSubsystem.getLeftWantedDuty());
         // climbSubsystem.setRightDuty(climbSubsystem.getRightWantedDuty());
-      
+      break;
+
+      case OPENING_TEST:
+        climbSubsystem.setLeftDuty(1);
+        break;
+
+        case CLOSING_TEST:
+        climbSubsystem.setLeftDuty(-1);
+        break;
       default:
         climbSubsystem.setState(ClimbState.IDLE);
     }
